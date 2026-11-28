@@ -14,9 +14,12 @@ A picture-based routine board for the family. It's built so the kids (ages 4 to 
 - **Kids' jobs**: a sticker sheet for Huud, Dua and Joury. Jobs are split into "After breakfast" and "5 o'clock". Tapping a job puts a star on it and fills the child's star jar, and finishing every job brings up a cheer.
 - **Grown-ups**: a notebook page with tick boxes for Mum and Dad.
 - **Arrange & edit**: drag ⠿ to reorder anything, including moving a job to another child or to the other time slot. You can change names, pictures (any emoji or letter) and times, limit a step to certain weekdays, and add or remove items. Steps with no time get spaced evenly between the timed ones (shown with a "~").
+- **Print poster**: printable posters on A4 or A3, one sheet each. There's a Family day poster (the whole routine as a numbered picture path), a Whole family poster (everyone on one page), a weekly job chart for each child with a circle to colour in for every day, and a weekly checklist for each grown-up with space for notes. Posters use the theme you've picked, and the type grows or shrinks so each one fills exactly one page. A "White paper" switch saves ink, which helps with the dark themes. The browser's own Print (Ctrl+P / ⌘P) prints the posters too.
 - **Themes**: Zellige, Sticker book, Lantern night, Chalkboard and Riso print. The theme you pick is saved for the whole family.
 
 Ticks and stars reset each day. Every phone and tablet shares one copy of the routine, and they pick up each other's changes within about 15 seconds.
+
+![Print poster panel with A4/A3 choice and a preview of every poster](docs/print.png)
 
 ## How it's built
 
