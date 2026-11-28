@@ -257,6 +257,134 @@ h2.sec{font-family:var(--font-display);font-weight:var(--display-weight);font-si
 .sortable-chosen{box-shadow:0 10px 26px rgba(0,0,0,.25)}
 .hint{color:var(--soft);font-weight:700;font-size:.92rem;margin:4px 0 10px}
 
+/* ---------- Print posters: panel + preview ---------- */
+.printpanel{padding-block:8px}
+.pp-card{background:var(--paper);border:var(--bw) var(--bstyle) var(--edge);border-radius:24px;box-shadow:var(--lift),var(--glow);padding:6px 18px 16px}
+.pp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pp-top h2.sec{margin:14px 0 6px}
+.pp-opts{display:grid;gap:12px}
+.pp-grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pp-grp>b{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--soft);min-width:5.6em}
+.pchip{border:var(--bw) var(--bstyle) var(--edge);background:var(--paper2);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.pchip[aria-pressed="true"]{background:var(--pop);color:var(--pop-ink)}
+.pchip.big{font-size:1.15rem;padding:10px 22px;box-shadow:var(--lift);background:var(--pop);color:var(--pop-ink)}
+.pchip:disabled{opacity:.5;cursor:default}
+#printStage{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;padding-block:18px 30px;justify-items:center;align-items:start}
+.pvf{margin:0;display:grid;gap:8px;justify-items:center}
+.pvf figcaption{font-weight:700;font-size:.9rem;color:var(--soft)}
+.pv{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.28);background:#fff}
+.pv .poster{transform-origin:0 0}
+#printPanel.offscreen{position:absolute;left:-30000px;top:0}
+
+/* ---------- Print posters: the posters themselves ----------
+   Every size inside a poster is in em, so one --fit number scales the whole
+   layout to fill the page without spilling onto a second sheet. --u is 1 on A4
+   and about 1.414 on A3, so an A3 poster is the A4 one blown up. */
+.poster{--fit:1;--u:1;--p-bg:var(--bg);--p-art:var(--bg-art);--p-card:var(--paper);--p-card2:var(--paper2);--p-ink:var(--ink);--p-soft:var(--soft);--p-rule:var(--rule);--p-edge:var(--edge);--p-sedge:var(--sticker-edge);--p-sshadow:var(--sticker-shadow);
+  position:relative;overflow:hidden;box-sizing:border-box;background:var(--p-art),var(--p-bg);background-color:var(--p-bg);color:var(--p-ink);font-family:var(--font-body);font-size:calc(4.2mm * var(--u) * var(--fit));line-height:1.2;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
+#printStage.inksave .poster{--p-bg:#FFFFFF;--p-art:none;--p-card:#FFFFFF;--p-card2:#FFFFFF}
+html[data-look="lantern"] #printStage.inksave .poster{--p-ink:#0D1A2D;--p-soft:#4A5D7C;--p-rule:#C6D2E4;--p-edge:#0D1A2D;--p-sedge:#0D1A2D;--p-sshadow:none;--title-shadow:none}
+html[data-look="chalk"] #printStage.inksave .poster{--p-ink:#213A30;--p-soft:#4D6B5C;--p-rule:#BFD0C4;--p-edge:#213A30;--p-sedge:#213A30;--p-sshadow:none;--title-shadow:none}
+.pin{height:100%;display:flex;flex-direction:column;padding:calc(11mm * var(--u)) calc(11mm * var(--u)) calc(9mm * var(--u))}
+.poster .grow{flex:1 1 auto;min-height:0}
+.poster.measuring .pin{height:auto}
+.poster.measuring .grow{flex:none}
+/* while measuring, 1fr rows size to the tallest row, the same as when they fill the page */
+.poster .disp{font-family:var(--font-display);font-weight:var(--display-weight)}
+.ph{display:flex;align-items:center;gap:.8em;margin-bottom:1em}
+.ph h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:3.1em;line-height:.95;margin:0;text-shadow:var(--title-shadow)}
+.ph p{margin:.35em 0 0;font-weight:700;color:var(--p-soft)}
+.ph-medal{flex:none;width:4.6em;height:4.6em;display:grid;place-items:center;background:var(--pop);color:var(--pop-ink);clip-path:polygon(50.0% 0.0%,65.7% 12.1%,85.4% 14.6%,87.9% 34.3%,100.0% 50.0%,87.9% 65.7%,85.4% 85.4%,65.7% 87.9%,50.0% 100.0%,34.3% 87.9%,14.6% 85.4%,12.1% 65.7%,0.0% 50.0%,12.1% 34.3%,14.6% 14.6%,34.3% 12.1%)}
+.ph-medal b{font-size:2.3em;line-height:1}
+.pf{margin-top:.9em;text-align:center;font-weight:700;color:var(--p-soft);font-size:.95em}
+.pf .disp{color:var(--p-ink);font-size:1.15em}
+.wk{display:flex;gap:.28em;flex:none}
+.wk i{width:2.1em;height:2.1em;border-radius:50%;border:.14em dashed var(--kc,var(--p-soft));display:grid;place-items:center;font-style:normal;font-size:.7em;font-weight:700;color:var(--p-soft);background:var(--p-card)}
+.wkhead{display:flex;justify-content:flex-end}
+.pills{display:flex;gap:.25em;flex-wrap:wrap;margin-top:.25em}
+.pills span{font-size:.66em;line-height:1.5;background:var(--pop2);color:#fff;border-radius:99px;padding:0 .55em;font-weight:700}
+
+/* family day poster */
+.pd-list{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);column-gap:1.6em;row-gap:.5em}
+.pd-it{display:grid;grid-template-columns:4.2em 2.9em 1fr;gap:.55em;align-items:center;position:relative;break-inside:avoid}
+.pd-it::before{content:"";position:absolute;left:calc(4.2em + .55em + 1.45em - .09em);top:50%;height:calc(100% + .5em);border-left:.18em dashed var(--p-rule)}
+.pd-it.colend::before{display:none}
+.pd-t{font-family:var(--font-display);font-weight:var(--display-weight);font-size:1.2em;text-align:right;line-height:1;font-variant-numeric:tabular-nums}
+.pd-t small{font-size:.58em;margin-left:.1em}
+.pd-t.est{font-family:var(--font-body);font-size:.82em;color:var(--p-soft);font-weight:700}
+.pd-ic{width:2.9em;height:2.9em;border-radius:50%;background:var(--p-card);border:var(--bw) var(--bstyle) var(--p-edge);box-shadow:var(--lift);display:grid;place-items:center;position:relative;z-index:1;font-family:var(--font-display);font-weight:var(--display-weight)}
+.pd-ic b{font-size:1.5em;line-height:1;font-weight:inherit}
+.pd-ic i{position:absolute;top:-.35em;left:-.45em;min-width:1.5em;height:1.5em;border-radius:99px;background:var(--pop);color:var(--pop-ink);font-style:normal;font-size:.62em;display:grid;place-items:center;font-family:var(--font-body);font-weight:700}
+.pd-n{background:var(--p-card);border:var(--bw) var(--bstyle) var(--p-edge);border-radius:.8em;padding:.45em .7em;font-weight:700;box-shadow:var(--lift);min-width:0;font-size:1.02em}
+
+/* child poster */
+.pk-head{display:flex;align-items:center;gap:.9em;background:var(--kc);color:var(--kid-ink);border-radius:1.3em;padding:.9em 1.2em;margin-bottom:.6em;box-shadow:var(--lift)}
+.pk-av{width:3.6em;height:3.6em;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;transform:rotate(-6deg);box-shadow:0 0 0 .25em rgba(255,255,255,.5)}
+.pk-av b{font-size:2.3em;line-height:1;font-family:var(--font-display);font-weight:var(--display-weight);color:#222}
+.pk-head h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:2.9em;line-height:.95;margin:0;color:var(--kid-ink)}
+.pk-head p{margin:.25em 0 0;font-weight:700;opacity:.92}
+.pk-week{margin-left:1.5em;white-space:nowrap}
+.pk-week span{display:inline-block;width:6em;border-bottom:.12em solid currentColor;margin-left:.3em}
+.pk-body{display:grid;row-gap:.6em;align-content:stretch}
+.pk-sec{display:flex;align-items:center;gap:.5em;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--p-soft);font-size:.85em;margin-top:.7em}
+.pk-sec::after{content:"";flex:1;border-top:.2em dotted var(--p-rule)}
+.pk-row{display:grid;grid-template-columns:4.1em 1fr auto;gap:.8em;align-items:center;background:var(--p-card2);border:.26em solid var(--p-sedge);border-radius:1.1em;box-shadow:var(--p-sshadow);padding:.45em .8em .45em .5em}
+.pk-ic{width:4.1em;height:4.1em;display:grid;place-items:center;background:var(--p-card);border-radius:1em;font-family:var(--font-display);font-weight:var(--display-weight)}
+.pk-ic b{font-size:2.5em;line-height:1;font-weight:inherit}
+.pk-n{font-family:var(--font-display);font-weight:var(--display-weight);font-size:1.45em;line-height:1.05;min-width:0}
+.pk-n small{display:block;font-family:var(--font-body);font-weight:700;font-size:.55em;color:var(--p-soft);margin-top:.2em}
+
+/* grown-up poster */
+.pa-book{display:flex;flex-direction:column;background:var(--p-card);border:var(--bw) var(--bstyle) var(--p-edge);border-radius:.4em 1.4em 1.4em .4em;box-shadow:var(--lift);padding:1.2em 1.2em 1em 3.4em;background-image:linear-gradient(90deg,transparent 2.3em,var(--notebook-margin) 2.3em,var(--notebook-margin) 2.45em,transparent 2.45em)}
+.pa-book h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:2.6em;margin:0 0 .3em;display:flex;align-items:center;gap:.4em;line-height:1}
+.pa-book h1 .pk-av{width:1.5em;height:1.5em;box-shadow:none;background:var(--p-card2)}
+.pa-book h1 .pk-av b{font-size:.95em;color:inherit}
+.pa-row{display:grid;grid-template-columns:2em 1fr auto auto;gap:.7em;align-items:center;border-bottom:.12em solid var(--p-rule);padding:.5em .2em}
+.pa-row .e{font-size:1.35em;text-align:center;font-family:var(--font-display);font-weight:var(--display-weight)}
+.pa-row .n{font-weight:700;min-width:0}
+.pa-row .tm{font-weight:700;color:var(--p-soft);font-size:.85em}
+.pa-row .wk i{border-radius:.35em;border-style:solid;border-color:var(--p-soft)}
+.pa-notes{margin-top:1em;min-height:9em;display:flex;flex-direction:column}
+.pa-notes b{font-size:.78em;text-transform:uppercase;letter-spacing:.14em;color:var(--p-soft)}
+.pa-notes div{flex:1;background:repeating-linear-gradient(180deg,transparent 0,transparent 1.85em,var(--p-rule) 1.85em,var(--p-rule) 2em)}
+
+/* whole-family poster */
+.pw-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:1.3em}
+.pw-h{font-family:var(--font-display);font-weight:var(--display-weight);font-size:1.4em;margin:0 0 .35em}
+.pw-day{display:grid;row-gap:.3em;align-content:stretch;background:var(--p-card);border:var(--bw) var(--bstyle) var(--p-edge);border-radius:1.1em;box-shadow:var(--lift);padding:.8em .9em}
+.pw-it{display:grid;grid-template-columns:3.3em 1.9em 1fr;gap:.45em;align-items:center;font-weight:700;border-bottom:.1em dotted var(--p-rule);padding-bottom:.15em}
+.pw-it .pd-t{font-size:1em}
+.pw-it .pd-t.est{font-size:.75em}
+.pw-it .ic{font-size:1.35em;text-align:center;font-family:var(--font-display);font-weight:var(--display-weight)}
+.pw-it .pills{margin-top:.1em}
+.pw-right{display:flex;flex-direction:column;gap:.75em}
+.pw-kid{background:var(--p-card);border:var(--bw) var(--bstyle) var(--p-edge);border-radius:1.1em;box-shadow:var(--lift);overflow:hidden}
+.pw-kh{background:var(--kc);color:var(--kid-ink);display:flex;align-items:center;gap:.45em;padding:.35em .7em;font-family:var(--font-display);font-weight:var(--display-weight);font-size:1.35em}
+.pw-kh .pk-av{width:1.6em;height:1.6em;box-shadow:none}
+.pw-kh .pk-av b{font-size:1em}
+.pw-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.2em,1fr));gap:.35em;padding:.55em .6em}
+.pw-job{display:flex;align-items:center;gap:.35em;font-weight:700;font-size:.88em;background:var(--p-card2);border-radius:.6em;padding:.3em .45em;line-height:1.1}
+.pw-job b{font-size:1.3em;font-weight:inherit;font-family:var(--font-display)}
+.pw-job s{text-decoration:none;font-size:.85em;margin-left:auto}
+.pw-ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:.75em}
+.pw-ad{background:var(--p-card);border:var(--bw) var(--bstyle) var(--p-edge);border-radius:.4em 1em 1em .4em;box-shadow:var(--lift);padding:.6em .8em}
+.pw-ad h3{margin:0 0 .3em;font-family:var(--font-display);font-weight:var(--display-weight);font-size:1.2em}
+.pw-ad ul{list-style:none;margin:0;padding:0;display:grid;gap:.15em;font-weight:700;font-size:.88em}
+.pw-ad li{border-bottom:.1em solid var(--p-rule);padding-bottom:.15em}
+
+@media print{
+  html,body{background:none!important;margin:0!important;padding:0!important;min-height:0!important}
+  body>*:not(#printPanel){display:none!important}
+  #printPanel,#printPanel[hidden],#printPanel.offscreen{display:block!important;position:static!important;padding:0!important;margin:0!important;max-width:none!important}
+  #printPanel>*:not(#printStage){display:none!important}
+  #printStage{display:block!important;padding:0!important}
+  .pvf{display:block!important;margin:0!important;break-after:page;page-break-after:always;break-inside:avoid}
+  .pvf:last-child{break-after:auto;page-break-after:auto}
+  .pvf figcaption{display:none!important}
+  .pv{width:auto!important;height:auto!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+  .pv .poster{transform:none!important}
+}
+
 /* page-load choreography */
 .intro .rise{animation:rise .55s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:min(calc(var(--i,0) * 45ms),900ms)}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}}
@@ -272,9 +400,20 @@ h2.sec{font-family:var(--font-display);font-weight:var(--display-weight);font-si
   <div class="tools">
     <button class="chunk" id="themeBtn" aria-pressed="false" aria-controls="themePanel">🎨 Themes</button>
     <button class="chunk" id="editBtn" aria-pressed="false">✏️ Arrange &amp; edit</button>
+    <button class="chunk" id="printBtn" aria-pressed="false" aria-controls="printPanel">🖨️ Print poster</button>
     <span class="sync" id="sync">Loading your routine…</span>
   </div>
 </header>
+
+<section class="printpanel wrap" id="printPanel" hidden aria-label="Print posters">
+  <div class="pp-card">
+    <div class="pp-top"><h2 class="sec">🖨️ Print posters</h2><button class="pchip" data-act="pp-close">✕ Close</button></div>
+    <div class="pp-opts" id="ppOpts"></div>
+    <p class="hint">In the print window, pick the same paper (A4 or A3), keep the scale at 100% (or "Actual size"), and switch on "Background graphics" if the colours don't show. Each poster prints on its own sheet.</p>
+  </div>
+  <div id="printStage"></div>
+</section>
+<style id="pageStyle">@page{size:A4 portrait;margin:0}</style>
 
 <div class="wrap">
   <div class="themes" id="themePanel" hidden></div>
@@ -487,6 +626,7 @@ function render(anim){
   $("editbar").innerHTML=editing?`<div class="editbar"><span>✏️ Arrange mode: drag ⠿ to move things, tap any word or time to change it. Changes save by themselves.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button data-act="clear-stars">Clear today's ticks</button><button data-act="done-edit">Done</button></span></div>`:"";
   renderThemes();
   if(editing&&window.Sortable)setupSortables();
+  if(!$("printPanel").hidden)refreshPrint();
 }
 function safeRender(){
   const a=document.activeElement;
@@ -515,6 +655,105 @@ function setupSortables(){
     commit();
   }})));
 }
+
+/* ---------- printable posters ---------- */
+const PAPER={A4:{w:210,h:297,u:1},A3:{w:297,h:420,u:Math.SQRT2}};
+const WEEK=["Su","Mo","Tu","We","Th","Fr","Sa"];
+const printOpts={paper:lsGet("ofd-paper")==="A3"?"A3":"A4",light:lsGet("ofd-inksave")==="1",off:new Set()};
+let printSig="";
+const possessive=n=>{n=String(n||"");return n+(/s$/i.test(n)?"’":"’s")};
+function posterList(){
+  return [{id:"day",icon:"🌞",label:"Family day"},{id:"all",icon:"🏡",label:"Whole family"},
+    ...plan.kids.map(k=>({id:k.id,icon:k.avatar,label:k.name})),
+    ...plan.adults.map(p=>({id:p.id,icon:p.avatar,label:p.name}))];
+}
+const weekStrip=()=>`<span class="wk" aria-hidden="true">${WEEK.map(d=>`<i>${d}</i>`).join("")}</span>`;
+const pills=d=>(!d||!d.length||d.length===7)?"":`<span class="pills">${d.slice().sort().map(x=>`<span>${DAYS[x]}</span>`).join("")}</span>`;
+const timeHTML=it=>`<span class="pd-t${it.est?" est":""}">${it.est?"~":""}${fmt(it.eff)}</span>`;
+
+function posterDay(){
+  const items=timelineFor(0,true),n=items.length,cols=n>7?2:1,rows=Math.max(1,Math.ceil(n/cols));
+  const li=items.map((it,i)=>`<li class="pd-it${((i+1)%rows===0||i===n-1)?" colend":""}">${timeHTML(it)}<span class="pd-ic"><i>${i+1}</i><b>${esc(it.icon)}</b></span><span class="pd-n">${esc(it.title)}${pills(it.days)}</span></li>`).join("");
+  return {max:1.5,html:`<header class="ph"><span class="ph-medal"><b>☀️</b></span><div><h1>Our Family Day</h1><p>Follow the pictures, one step at a time</p></div></header>
+    <ol class="pd-list grow" style="--rows:${rows};--cols:${cols}">${li}</ol>
+    <footer class="pf">Coloured days = only on those days${items.some(i=>i.est)?" · ~ means “about”":""}</footer>`};
+}
+function posterKid(k,ki){
+  const secs=SLOTS.map(s=>({s,list:k.chores.filter(c=>(c.slot||"morning")===s.id)})).filter(x=>x.list.length);
+  let tpl=[],rows="";
+  secs.forEach(({s,list})=>{tpl.push("auto");rows+=`<div class="pk-sec">${s.id==="morning"?"☀️":"🌇"} ${esc(s.label)}</div>`;
+    list.forEach(c=>{tpl.push("1fr");rows+=`<div class="pk-row"><span class="pk-ic"><b>${esc(c.icon)}</b></span><span class="pk-n">${esc(c.title)}${c.time?`<small>${fmtPlain(toMins(c.time))}</small>`:""}</span>${weekStrip()}</div>`})});
+  if(!secs.length)rows=`<div class="pk-sec">No jobs yet</div>`;
+  return {max:1.7,style:`--kc:var(${KC[ki%KC.length]})`,html:`<header class="pk-head"><span class="pk-av"><b>${esc(k.avatar)}</b></span><div><h1>${esc(possessive(k.name))} jobs</h1>${k.age?`<p>${esc(k.age)} years old</p>`:""}</div></header>
+    <div class="pk-body fillgrid grow" style="grid-template-rows:${tpl.join(" ")||"auto"}">${rows}</div>
+    <footer class="pf"><span class="disp">⭐ Colour a circle each day you finish a job!</span><br>All done for the week? Masha'Allah, ${esc(k.name)}! <span class="pk-week">Week of<span></span></span></footer>`};
+}
+function posterAdult(p){
+  const rows=p.tasks.map(t=>`<div class="pa-row"><span class="e">${esc(t.icon)}</span><span class="n">${esc(t.title)}</span><span class="tm">${t.time?fmtPlain(toMins(t.time)):""}</span>${weekStrip()}</div>`).join("");
+  return {max:1.6,html:`<div class="pa-book grow"><h1><span class="pk-av"><b>${esc(p.avatar)}</b></span>${esc(possessive(p.name))} list</h1>${rows}<div class="pa-notes grow"><b>Notes</b><div></div></div></div>`};
+}
+function posterAll(){
+  const items=timelineFor(0,true);
+  const day=items.map(it=>`<div class="pw-it">${timeHTML(it)}<span class="ic">${esc(it.icon)}</span><span>${esc(it.title)}${pills(it.days)}</span></div>`).join("");
+  const kids=plan.kids.map((k,ki)=>`<div class="pw-kid" style="--kc:var(${KC[ki%KC.length]})"><div class="pw-kh"><span class="pk-av"><b>${esc(k.avatar)}</b></span>${esc(k.name)}</div><div class="pw-jobs">${k.chores.map(c=>`<span class="pw-job"><b>${esc(c.icon)}</b>${esc(c.title)}<s>${c.slot==="evening"?"🌇":"☀️"}</s></span>`).join("")}</div></div>`).join("");
+  const ads=plan.adults.map(p=>`<div class="pw-ad"><h3>${esc(p.avatar)} ${esc(p.name)}</h3><ul>${p.tasks.map(t=>`<li>${esc(t.icon)} ${esc(t.title)}</li>`).join("")}</ul></div>`).join("");
+  return {max:1.35,html:`<header class="ph"><span class="ph-medal"><b>🏡</b></span><div><h1>Our Family Day</h1><p>Everyone’s day on one page</p></div></header>
+    <div class="pw-grid grow"><div style="display:flex;flex-direction:column"><h2 class="pw-h">☀️ Our day</h2><div class="pw-day fillgrid grow" style="grid-template-rows:repeat(${items.length||1},1fr)">${day}</div></div>
+    <div class="pw-right"><h2 class="pw-h" style="margin-bottom:0">⭐ Kids’ jobs</h2>${kids}${ads?`<h2 class="pw-h" style="margin-bottom:0">📒 Grown-ups</h2><div class="pw-ads">${ads}</div>`:""}</div></div>
+    <footer class="pf">☀️ after breakfast · 🌇 at 5 o'clock</footer>`};
+}
+function posterFor(x){
+  if(x.id==="day")return posterDay();
+  if(x.id==="all")return posterAll();
+  const ki=plan.kids.findIndex(k=>k.id===x.id);
+  if(ki>=0)return posterKid(plan.kids[ki],ki);
+  return posterAdult(plan.adults.find(p=>p.id===x.id));
+}
+// Grow or shrink the poster's type until its content exactly fills one sheet.
+function fitPoster(el,max){
+  const pin=el.firstElementChild,H=el.clientHeight,fits=()=>pin.offsetHeight<=H;
+  el.classList.add("measuring");
+  let lo=.25,hi=max;
+  el.style.setProperty("--fit",hi);
+  if(fits())lo=hi;else for(let i=0;i<10;i++){const mid=(lo+hi)/2;el.style.setProperty("--fit",mid);if(fits())lo=mid;else hi=mid}
+  el.style.setProperty("--fit",lo.toFixed(3));
+  el.classList.remove("measuring");
+}
+function buildPosters(force){
+  const st=$("printStage"),P=PAPER[printOpts.paper];
+  const list=posterList().filter(x=>!printOpts.off.has(x.id));
+  const sig=JSON.stringify([plan,printOpts.paper,printOpts.light,list.map(x=>x.id)]);
+  if(!force&&sig===printSig)return;
+  printSig=sig;
+  st.classList.toggle("inksave",printOpts.light);
+  $("pageStyle").textContent=`@page{size:${printOpts.paper} portrait;margin:0}`;
+  st.innerHTML=list.length?list.map(x=>{const p=posterFor(x);return `<figure class="pvf"><div class="pv"><section class="poster" data-max="${p.max}" style="width:${P.w}mm;height:${P.h-.6}mm;--u:${P.u};${p.style||""}"><div class="pin">${p.html}</div></section></div><figcaption>${esc(x.icon)} ${esc(x.label)} · ${printOpts.paper}</figcaption></figure>`}).join("")
+    :`<p class="hint">Pick at least one poster above.</p>`;
+  st.querySelectorAll(".poster").forEach(el=>{
+    fitPoster(el,+el.dataset.max||1.4);
+    const w=el.offsetWidth,h=el.offsetHeight,s=230/w,pv=el.parentNode;
+    pv.style.width=(w*s).toFixed(1)+"px";pv.style.height=(h*s).toFixed(1)+"px";el.style.transform=`scale(${s.toFixed(4)})`;
+  });
+}
+function renderPrintOpts(){
+  const list=posterList(),n=list.filter(x=>!printOpts.off.has(x.id)).length;
+  $("ppOpts").innerHTML=`<div class="pp-grp" role="group" aria-label="Paper size"><b>Paper</b>${Object.keys(PAPER).map(k=>`<button class="pchip" data-act="pp-paper" data-p="${k}" aria-pressed="${printOpts.paper===k}">📄 ${k}</button>`).join("")}</div>
+    <div class="pp-grp" role="group" aria-label="Which posters"><b>Posters</b>${list.map(x=>`<button class="pchip" data-act="pp-pick" data-p="${x.id}" aria-pressed="${!printOpts.off.has(x.id)}">${esc(x.icon)} ${esc(x.label)}</button>`).join("")}<button class="pchip" data-act="pp-all">${n===list.length?"Clear all":"Pick all"}</button></div>
+    <div class="pp-grp"><b>Ink</b><button class="pchip" data-act="pp-light" aria-pressed="${printOpts.light}">🤍 White paper (saves ink)</button></div>
+    <div class="pp-grp"><button class="pchip big" data-act="pp-print"${n?"":" disabled"}>🖨️ Print ${n} poster${n===1?"":"s"} on ${printOpts.paper}</button></div>`;
+}
+function refreshPrint(force){renderPrintOpts();buildPosters(force)}
+function togglePrint(on){
+  const p=$("printPanel");p.hidden=!on;$("printBtn").setAttribute("aria-pressed",String(on));
+  if(on){refreshPrint(true);p.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function doPrint(){
+  const go=()=>{buildPosters(true);window.print()};
+  if(document.fonts&&document.fonts.status!=="loaded")document.fonts.ready.then(go);else go();
+}
+// Ctrl+P / the browser's own Print menu also gets the posters, not a squashed copy of the screen.
+addEventListener("beforeprint",()=>{const p=$("printPanel");if(p.hidden){p.classList.add("offscreen");p.hidden=false;buildPosters(true)}});
+addEventListener("afterprint",()=>{const p=$("printPanel");if(p.classList.contains("offscreen")){p.classList.remove("offscreen");p.hidden=true}});
 
 /* ---------- saving (Cloudflare) ---------- */
 let saveT=null,planBusy=false,planAgain=false,savePending=false,online=false,lastPlanAt=0,lastTickWrite=0;
@@ -571,6 +810,12 @@ function setSync(s){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act,id=b.dataset.id;
+  if(a==="pp-close"){togglePrint(false);return}
+  if(a==="pp-paper"){printOpts.paper=b.dataset.p;lsSet("ofd-paper",printOpts.paper);refreshPrint();return}
+  if(a==="pp-pick"){const x=b.dataset.p;printOpts.off.has(x)?printOpts.off.delete(x):printOpts.off.add(x);refreshPrint();return}
+  if(a==="pp-all"){const ids=posterList().map(x=>x.id);printOpts.off=ids.some(x=>printOpts.off.has(x))?new Set():new Set(ids);refreshPrint();return}
+  if(a==="pp-light"){printOpts.light=!printOpts.light;lsSet("ofd-inksave",printOpts.light?"1":"0");refreshPrint();return}
+  if(a==="pp-print"){doPrint();return}
   if(a==="tick"){const on=!done[id];if(on){done[id]=true;justTicked=id}else delete done[id];saveTicks(id,on);render();return}
   if(a==="day"){viewDay=+b.dataset.d;render();return}
   if(a==="theme"){plan.theme=b.dataset.t;commit(true);return}
@@ -591,6 +836,7 @@ app.addEventListener("input",e=>{
 document.addEventListener("focusout",e=>{if(pendingRender&&!(e.relatedTarget&&e.relatedTarget.tagName==="INPUT"))setTimeout(()=>{if(pendingRender)safeRender()},0)});
 function toggleEdit(on){editing=on;$("editBtn").setAttribute("aria-pressed",String(on));if(!on&&view==="today")viewDay=new Date().getDay();render(true)}
 $("editBtn").addEventListener("click",()=>toggleEdit(!editing));
+$("printBtn").addEventListener("click",()=>togglePrint($("printPanel").hidden));
 $("themeBtn").addEventListener("click",()=>{const p=$("themePanel");p.hidden=!p.hidden;$("themeBtn").setAttribute("aria-pressed",String(!p.hidden))});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["today","kids","grownups"].includes(h)){view=h;render(true)}});
 
